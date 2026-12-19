@@ -1,0 +1,6 @@
+<exam_sensor_module type="camera">
+  <!-- Attach exam_camera_link to exam_camera_mount with a fixed joint.
+       Add mass/inertia, and attach exam_camera_optical_frame with rpy="-pi/2 0 -pi/2"
+       expressed in radians. Use a depth sensor and libgazebo_ros_camera.so.
+       Publish RGB, camera_info and 32FC1 depth under /exam/camera. -->
+</exam_sensor_module>

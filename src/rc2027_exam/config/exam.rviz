@@ -1,0 +1,123 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: map
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Maze Grid (1.8m)
+      Enabled: true
+      Cell Size: 1.8
+      Plane Cell Count: 8
+      Offset:
+        X: 2.7
+        Y: 2.7
+        Z: 0
+      Color: 120; 120; 120
+    - Class: rviz_default_plugins/RobotModel
+      Name: Exam robot
+      Enabled: true
+      Description Topic:
+        Value: /exam/robot_description
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Map
+      Name: Occupancy map (2D)
+      Enabled: true
+      Alpha: 0.75
+      Color Scheme: map
+      Topic:
+        Value: /map
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Saved/Live 3D Map Cloud
+      Enabled: true
+      Size (m): 0.04
+      Style: Flat Squares
+      Color Transformer: AxisColor
+      Axis: Z
+      Autocompute Intensity Bounds: true
+      Topic:
+        Value: /exam/map_cloud
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/LaserScan
+      Name: Planar lidar (/exam/scan)
+      Enabled: true
+      Size (m): 0.04
+      Color: 255; 85; 85
+      Topic:
+        Value: /exam/scan
+        Reliability Policy: Best Effort
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Live 3D lidar (/exam/lidar/points)
+      Enabled: true
+      Size (m): 0.03
+      Color Transformer: AxisColor
+      Axis: Z
+      Topic:
+        Value: /exam/lidar/points
+        Reliability Policy: Best Effort
+    - Class: rviz_default_plugins/Pose
+      Name: Robot Localization Pose
+      Enabled: true
+      Color: 60; 220; 120
+      Topic:
+        Value: /exam/localization/pose
+    - Class: rviz_default_plugins/Path
+      Name: Robot Trajectory
+      Enabled: true
+      Color: 60; 220; 120
+      Topic:
+        Value: /exam/localization/path
+    - Class: rviz_default_plugins/Pose
+      Name: Target Cube (map)
+      Enabled: true
+      Color: 255; 40; 40
+      Topic:
+        Value: /exam/target_cube/pose_map
+    - Class: rviz_default_plugins/Pose
+      Name: Vision Second Goal
+      Enabled: true
+      Color: 80; 180; 255
+      Topic:
+        Value: /exam/vision/second_goal
+    - Class: rviz_default_plugins/TF
+      Name: TF Frames
+      Enabled: true
+      Frame Timeout: 15
+      Marker Scale: 0.35
+      Show Axes: true
+      Show Names: true
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Value: /initialpose
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Value: /exam/nav/goal
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 12.5
+      Focal Point:
+        X: 2.7
+        Y: 2.7
+        Z: 0.2
+      Pitch: 1.05
+      Yaw: 4.712
+      Name: Maze Overview
+Window Geometry:
+  Height: 900
+  Width: 1280

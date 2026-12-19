@@ -1,0 +1,184 @@
+<sdf version="1.6">
+  <world name="vision_arena">
+    <physics name="exam_physics" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <shadows>false</shadows>
+    </scene>
+    <light name="exam_sun" type="directional">
+      <direction>-0.4 0.2 -1</direction>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <cast_shadows>false</cast_shadows>
+    </light>
+    <plugin name="exam_grading_state" filename="libgazebo_ros_state.so">
+      <ros>
+        <namespace>/gazebo</namespace>
+      </ros>
+      <update_rate>20</update_rate>
+    </plugin>
+    <model name="vision_arena_floor">
+      <static>true</static>
+      <pose>0.5 0.0 -0.05 0 0 0</pose>
+      <link name="body">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>8.0 7.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.55 0.58 1</ambient>
+            <diffuse>0.55 0.55 0.58 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>8.0 7.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="vision_start_pad">
+      <static>true</static>
+      <pose>0.0 0.0 0.001 0 0 0</pose>
+      <link name="body">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.0 1.0 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.2 0.65 0.3 1</ambient>
+            <diffuse>0.2 0.65 0.3 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="vision_cube_zone">
+      <static>true</static>
+      <pose>1.5 0.0 0.001 0 0 0</pose>
+      <link name="body">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.95 1.05 0.002</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.55 0.78 1</ambient>
+            <diffuse>0.25 0.55 0.78 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="arena_south">
+      <static>true</static>
+      <pose>0.5 -2.5 0.3 0 0 0</pose>
+      <link name="body">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>6.1 0.1 0.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.86 0.88 1</ambient>
+            <diffuse>0.85 0.86 0.88 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>6.1 0.1 0.6</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="arena_north">
+      <static>true</static>
+      <pose>0.5 2.5 0.3 0 0 0</pose>
+      <link name="body">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>6.1 0.1 0.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.86 0.88 1</ambient>
+            <diffuse>0.85 0.86 0.88 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>6.1 0.1 0.6</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="arena_west">
+      <static>true</static>
+      <pose>-2.5 0.0 0.3 0 0 0</pose>
+      <link name="body">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.1 5.1 0.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.86 0.88 1</ambient>
+            <diffuse>0.85 0.86 0.88 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.1 5.1 0.6</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="arena_east">
+      <static>true</static>
+      <pose>3.5 0.0 0.3 0 0 0</pose>
+      <link name="body">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.1 5.1 0.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.86 0.88 1</ambient>
+            <diffuse>0.85 0.86 0.88 1</diffuse>
+            <specular>0 0 0 1</specular>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.1 5.1 0.6</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+  </world>
+</sdf>

@@ -1,0 +1,32 @@
+/exam/controller_manager:
+  ros__parameters:
+    update_rate: 100
+    use_sim_time: true
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    drive_controller:
+      type: diff_drive_controller/DiffDriveController
+/exam/joint_state_broadcaster:
+  ros__parameters:
+    use_sim_time: true
+/exam/drive_controller:
+  ros__parameters:
+    use_sim_time: true
+    left_wheel_names: [exam_left_wheel_0_joint, exam_left_wheel_1_joint, exam_left_wheel_2_joint]
+    right_wheel_names: [exam_right_wheel_0_joint, exam_right_wheel_1_joint, exam_right_wheel_2_joint]
+    wheel_separation: 0.50
+    wheel_radius: 0.105
+    publish_rate: 50.0
+    tf_frame_prefix_enable: false
+    base_frame_id: exam_base_footprint
+    odom_frame_id: exam_odom
+    enable_odom_tf: true
+    use_stamped_vel: false
+    cmd_vel_timeout: 0.4
+    position_feedback: true
+    linear.x.has_velocity_limits: true
+    linear.x.min_velocity: -0.6
+    linear.x.max_velocity: 1.0
+    angular.z.has_velocity_limits: true
+    angular.z.min_velocity: -2.0
+    angular.z.max_velocity: 2.0
